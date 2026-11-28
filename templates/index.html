@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Shivaputhalvi Weather Dashboard</title>
+
+    <style>
+        body {
+            background: #0b0d12;
+            color: white;
+            font-family: Arial;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+
+            width: 200px;
+
+            background: #151b28;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            border: 1px solid #7c3aed;
+        }
+
+        .value {
+            font-size: 28px;
+            color: #00ffff;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🛰 Shivaputhalvi Weather Dashboard</h1>
+
+    <div class="container">
+
+        <div class="card">
+            Temperature
+            <div id="temp" class="value">0</div>
+        </div>
+
+        <div class="card">
+            Pressure
+            <div id="pressure" class="value">0</div>
+        </div>
+
+        <div class="card">
+            Altitude
+            <div id="altitude" class="value">0</div>
+        </div>
+
+        <div class="card">
+            Satellites
+            <div id="sats" class="value">0</div>
+        </div>
+
+    </div>
+
+    <script>
+
+        setInterval(() => {
+
+            fetch('/data')
+                .then(r => r.json())
+                .then(d => {
+
+                    document.getElementById('temp').innerHTML = d.roll;
+
+                    document.getElementById('pressure').innerHTML = d.pitch;
+
+                    document.getElementById('altitude').innerHTML = d.ax;
+
+                    document.getElementById('sats').innerHTML = d.gx;
+
+                })
+
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>
