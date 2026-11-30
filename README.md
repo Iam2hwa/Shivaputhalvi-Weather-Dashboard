@@ -1,241 +1,231 @@
 <div align="center">
 
-# 🛰️ Shivaputhalvi Weather Monitoring Dashboard
+# 🛰️ SHIVAPUTHALVI WEATHER MONITORING DASHBOARD
 
-### 🌦️ Real-Time Telemetry • 📡 GPS Tracking • 🧭 IMU Monitoring • 📊 Flask Dashboard
+### Real-Time CubeSat Telemetry & Environmental Monitoring System
 
-<img src="https://img.shields.io/badge/Arduino-Nano-blue?style=for-the-badge">
-<img src="https://img.shields.io/badge/Flask-Dashboard-green?style=for-the-badge">
-<img src="https://img.shields.io/badge/MPU6050-IMU-orange?style=for-the-badge">
-<img src="https://img.shields.io/badge/BMP280-Weather-red?style=for-the-badge">
-<img src="https://img.shields.io/badge/NEO6M-GPS-purple?style=for-the-badge">
+<p align="center">
+<img src="https://readme-typing-svg.herokuapp.com/?font=Orbitron&size=24&duration=2500&color=00FFFF&center=true&vCenter=true&width=1000&lines=CubeSat+Inspired+Telemetry+Platform;Real-Time+Environmental+Monitoring;ESP32+%7C+LoRa+%7C+GPS+%7C+IoT;Space+Technology+for+Future+Missions">
+</p>
+
+<img src="https://img.shields.io/badge/ESP32-IoT-red?style=for-the-badge&logo=espressif">
+<img src="https://img.shields.io/badge/LoRa-SX1278-blue?style=for-the-badge">
+<img src="https://img.shields.io/badge/GPS-Tracking-success?style=for-the-badge">
+<img src="https://img.shields.io/badge/Telemetry-Live-orange?style=for-the-badge">
+<img src="https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge">
 
 </div>
 
 ---
 
-# 🚀 Project Overview
+# 🌍 Mission Overview
 
-```text
-┌──────────────────────────────────────────┐
-│  SHIVAPUTHALVI WEATHER MONITORING SYSTEM │
-└──────────────────────────────────────────┘
+Shivaputhalvi Weather Monitoring Dashboard is a CubeSat-inspired telemetry platform developed to collect, transmit, and visualize environmental and system health data in real time.
 
-A Real-Time Telemetry Dashboard developed using
-Arduino Nano, MPU6050, BMP280 and NEO-6M GPS.
+The project integrates multiple sensors, wireless communication technologies, and data visualization tools into a unified mission-control-style dashboard capable of monitoring atmospheric conditions, satellite orientation, power consumption, and geographic position.
 
-The project continuously measures weather,
-orientation and location data and visualizes it
-through a Flask-based local web dashboard.
+Inspired by modern aerospace telemetry systems, the platform demonstrates practical applications of IoT, embedded systems, and space technologies.
+
+---
+
+# 🚀 Core Objectives
+
+✅ Environmental Monitoring
+
+✅ Telemetry Data Collection
+
+✅ Real-Time Dashboard Visualization
+
+✅ CubeSat Subsystem Simulation
+
+✅ Long-Range LoRa Communication
+
+✅ GPS-Based Tracking
+
+✅ Power Health Monitoring
+
+✅ Satellite Orientation Monitoring
+
+---
+
+# 🛰️ Flight System Architecture
+
+```mermaid
+flowchart LR
+
+A[BMP280]
+B[MPU6050]
+C[INA219]
+D[GPS NEO-6M]
+
+A --> E[ESP32 Payload Controller]
+B --> E
+C --> E
+D --> E
+
+E --> F[SX1278 LoRa TX]
+
+F --> G[SX1278 LoRa RX]
+
+G --> H[Ground Station]
+
+H --> I[Weather Dashboard]
+
+I --> J[Graphs]
+I --> K[Live Telemetry]
+I --> L[Location Tracking]
+I --> M[Mission Analytics]
 ```
 
 ---
 
-# 🌟 Key Features
+# ⚙️ Payload Components
 
-```text
-✅ Real-Time Weather Monitoring
-
-✅ Temperature Measurement
-
-✅ Pressure Monitoring
-
-✅ Altitude Estimation
-
-✅ MPU6050 Motion Tracking
-
-✅ Roll & Pitch Calculation
-
-✅ GPS Coordinate Tracking
-
-✅ Live Telemetry Streaming
-
-✅ Web-Based Dashboard
-
-✅ Local Hosting Support
-
-✅ Future 3D Satellite Integration
-```
+| Module | Function |
+|----------|----------|
+| ESP-WROOM-32 | Main Flight Controller |
+| BMP280 | Temperature & Pressure Monitoring |
+| MPU6050 | Orientation & Motion Sensing |
+| INA219 | Voltage & Current Monitoring |
+| NEO-6M GPS | Geolocation Tracking |
+| SX1278 LoRa | Long Range Communication |
+| LEDs | Payload Status Indicators |
 
 ---
 
-# 🛰️ System Architecture
-
-```text
-         ┌───────────────┐
-         │   BMP280      │
-         └──────┬────────┘
-                │
-
-         ┌──────▼────────┐
-         │  Arduino Nano │
-         └──────┬────────┘
-
-                │
-
-         ┌──────▼────────┐
-         │   MPU6050     │
-         └──────┬────────┘
-
-                │
-
-         ┌──────▼────────┐
-         │   NEO-6M GPS  │
-         └──────┬────────┘
-
-                │
-          Serial Port
-
-                │
-
-         ┌──────▼────────┐
-         │  Python Flask │
-         └──────┬────────┘
-
-                │
-
-         ┌──────▼────────┐
-         │ Web Dashboard │
-         └───────────────┘
-```
-
----
-
-# 📊 Sensors Monitored
-
-## 🌡️ BMP280
+# 📡 Telemetry Parameters
 
 ```text
 Temperature
 Pressure
 Altitude
-```
-
-## 🧭 MPU6050
-
-```text
 Acceleration X
 Acceleration Y
 Acceleration Z
-
 Gyroscope X
 Gyroscope Y
 Gyroscope Z
-
-Roll
-Pitch
-```
-
-## 📍 GPS
-
-```text
+Voltage
+Current
+Power
 Latitude
 Longitude
 Speed
-Satellites
-GPS Altitude
+Signal Strength
+Mission Time
 ```
 
 ---
 
-# 🔧 Hardware Used
+# 🧠 System Workflow
 
-| Component | Description |
-|------------|------------|
-| 🟦 Arduino Nano | Main Controller |
-| 🧭 MPU6050 | IMU Sensor |
-| 🌡️ BMP280 | Weather Sensor |
-| 📡 NEO-6M GPS | Position Tracking |
-| 🔌 Breadboard | Prototyping |
-| 🔗 Jumper Wires | Connections |
+```text
+Sensor Acquisition
+         ↓
+
+Data Processing
+         ↓
+
+Telemetry Packaging
+         ↓
+
+LoRa Transmission
+         ↓
+
+Ground Station Reception
+         ↓
+
+Dashboard Visualization
+         ↓
+
+Mission Monitoring
+```
 
 ---
 
-# 📂 Project Structure
+# 📊 Dashboard Features
+
+### 🌡 Environmental Monitoring
+
+- Temperature Tracking
+- Atmospheric Pressure Analysis
+- Altitude Estimation
+
+### 🔋 Power Monitoring
+
+- Battery Voltage
+- Current Consumption
+- Power Analytics
+
+### 📍 Position Tracking
+
+- GPS Coordinates
+- Live Mapping
+- Location Monitoring
+
+### 🛰 Orientation Analysis
+
+- Accelerometer Monitoring
+- Gyroscope Tracking
+- Movement Visualization
+
+---
+
+# 💻 Technology Stack
+
+## Hardware
+
+```text
+ESP-WROOM-32
+BMP280
+MPU6050
+INA219
+GPS NEO-6M
+SX1278 LoRa
+LED Indicators
+```
+
+## Software
+
+```text
+Arduino IDE
+Embedded C++
+HTML
+CSS
+JavaScript
+IoT Dashboard
+LoRa Libraries
+Sensor Libraries
+```
+
+---
+
+# 🏗 Repository Structure
 
 ```text
 Shivaputhalvi-Weather-Monitoring-Dashboard
+
+├── transmitter
+│   └── payload.ino
 │
-├── app.py
-├── requirements.txt
-├── README.md
+├── receiver
+│   └── ground_station.ino
 │
-├── templates
-│   └── index.html
+├── dashboard
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 │
-├── static
-│   ├── css
-│   └── js
+├── images
+│   ├── dashboard.png
+│   ├── payload.png
+│   └── architecture.png
 │
-├── arduino
-│   └── WeatherMonitoring.ino
+├── docs
+│   ├── Project Report.pdf
+│   └── Circuit Diagram.pdf
 │
-└── assets
-```
-
----
-
-# ⚙️ Installation
-
-## 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/USERNAME/Shivaputhalvi-Weather-Monitoring-Dashboard.git
-```
-
-## 2️⃣ Install Dependencies
-
-```bash
-pip install flask pyserial
-```
-
-## 3️⃣ Run Dashboard
-
-```bash
-python app.py
-```
-
-## 4️⃣ Open Browser
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-# 🔌 Wiring Diagram
-
-## MPU6050
-
-```text
-MPU6050       Arduino Nano
-
-VCC      -->      5V
-GND      -->      GND
-SDA      -->      A4
-SCL      -->      A5
-```
-
-## BMP280
-
-```text
-BMP280        Arduino Nano
-
-VCC      -->      3.3V
-GND      -->      GND
-SDA      -->      A4
-SCL      -->      A5
-```
-
-## GPS
-
-```text
-NEO6M         Arduino Nano
-
-TX       -->      D4
-RX       -->      D3
-VCC      -->      5V
-GND      -->      GND
+└── README.md
 ```
 
 ---
@@ -243,60 +233,71 @@ GND      -->      GND
 # 📈 Dashboard Capabilities
 
 ```text
-┌────────────────────────────────┐
-│ Live Sensor Monitoring         │
-├────────────────────────────────┤
-│ Temperature                    │
-│ Pressure                       │
-│ Altitude                       │
-│ Roll                           │
-│ Pitch                          │
-│ GPS Tracking                   │
-└────────────────────────────────┘
+Real-Time Telemetry      ████████████████████ 100%
+
+GPS Monitoring           ████████████████████ 100%
+
+Sensor Integration       ████████████████████ 100%
+
+LoRa Communication       ████████████████████ 100%
+
+Data Visualization       ████████████████████ 100%
 ```
 
 ---
 
-# 🔮 Future Enhancements
+# 🌌 Future Development
+
+- 3D Satellite Visualization
+- Cloud Telemetry Storage
+- Satellite Health Prediction
+- AI-Based Weather Analytics
+- Mobile Application Integration
+- Multi-Payload Communication
+- CubeSat Ground Station Expansion
+
+---
+
+# 📸 Mission Gallery
+
+## Ground Station Dashboard
 
 ```text
-🛰️ 3D Satellite Visualization
+Insert Dashboard Screenshot
+```
 
-📊 Advanced Telemetry Graphs
+## CubeSat Payload
 
-🌍 Interactive GPS Map
+```text
+Insert Hardware Image
+```
 
-☁️ Cloud Monitoring
+## System Architecture
 
-📱 Mobile Dashboard
-
-📡 Ground Station Interface
-
-💾 Data Logging
+```text
+Insert Architecture Diagram
 ```
 
 ---
 
-# 👨‍💻 Developer
+# 👨‍🚀 Mission Developer
 
-### Nilani
+## Nilani Sivachandran
 
-🎓 B.Tech Electronics & Communication Engineering
+Electronics & Communication Engineering
 
-⚡ Embedded Systems
-
-📡 IoT Development
-
-🛰️ Telemetry & CubeSat Projects
-
-🤖 Robotics Enthusiast
+Embedded Systems • IoT • CubeSat Technology • Space Systems • Robotics
 
 ---
 
 <div align="center">
 
-## ⭐ Star This Repository If You Like It ⭐
+# 🌎 FROM SENSOR TO SPACE
 
-🚀 Built with Arduino • Flask • Python • IoT 🚀
+### Building Next-Generation Telemetry Systems
+
+⭐ If you like this project, Star the Repository ⭐
+
+🛰️ 🚀 🌍
 
 </div>
